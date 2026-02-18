@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一行天下 | 品效合一的内容营销专家</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%, #fb7185 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fff1f2 50%, #fff 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(236, 72, 153, 0.15);
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-ring {
+            position: relative;
+        }
+        
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid #ec4899;
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        .timeline-line {
+            background: linear-gradient(to bottom, #ec4899, #f43f5e, #fb7185);
+        }
+        
+        .methodology-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(236, 72, 153, 0.1);
+        }
+        
+        .stats-counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(236, 72, 153, 0.5);
+        }
+        
+        .category-card {
+            background: linear-gradient(135deg, #fff 0%, #fdf2f8 100%);
+            border: 1px solid rgba(236, 72, 153, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-pink-500 to-rose-500 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                        一
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight">一行天下</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-700 hover:text-pink-600 transition-colors font-medium">关于我们</a>
+                    <a href="#services" class="text-gray-700 hover:text-pink-600 transition-colors font-medium">服务体系</a>
+                    <a href="#cases" class="text-gray-700 hover:text-pink-600 transition-colors font-medium">成功案例</a>
+                    <a href="#methodology" class="text-gray-700 hover:text-pink-600 transition-colors font-medium">方法论</a>
+                    <a href="#contact" class="text-gray-700 hover:text-pink-600 transition-colors font-medium">联系我们</a>
+                </div>
+                
+                <a href="tel:+8618501077552" class="btn-primary text-white px-6 py-2.5 rounded-full font-medium hidden md:block">
+                    立即咨询
+                </a>
+                
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass-effect border-t">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-pink-600">关于我们</a>
+                <a href="#services" class="block px-3 py-2 text-gray-700 hover:text-pink-600">服务体系</a>
+                <a href="#cases" class="block px-3 py-2 text-gray-700 hover:text-pink-600">成功案例</a>
+                <a href="#methodology" class="block px-3 py-2 text-gray-700 hover:text-pink-600">方法论</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-pink-600">联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
+            <div class="absolute top-40 right-10 w-72 h-72 bg-rose-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse delay-1000"></div>
+            <div class="absolute -bottom-8 left-1/2 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse delay-2000"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 scroll-reveal">
+                    <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur px-4 py-2 rounded-full border border-pink-100 shadow-sm">
+                        <span class="pulse-ring w-2 h-2 bg-pink-500 rounded-full"></span>
+                        <span class="text-sm font-medium text-gray-700">抖音 & TikTok 双生态服务商</span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl font-black leading-tight">
+                        品效合一<br>
+                        <span class="gradient-text">内容营销</span><br>
+                        增长专家
+                    </h1>
+                    
+                    <p class="text-xl text-gray-600 leading-relaxed max-w-lg">
+                        15年品牌服务积淀，2.7万+达人资源池，<br>
+                        以KOC精准种草与数据驱动运营，<br>
+                        助力品牌实现可量化的生意增长。
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="tel:+8618501077552" class="btn-primary text-white px-8 py-4 rounded-full font-bold text-lg flex items-center space-x-2 group">
+                            <span>立即咨询：185-0107-7552</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <button class="bg-white text-gray-800 px-8 py-4 rounded-full font-bold text-lg border-2 border-gray-200 hover:border-pink-300 hover:text-pink-600 transition-all flex items-center space-x-2">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            <span>观看案例视频</span>
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-6 pt-4">
+                        <div class="flex -space-x-3">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white" alt="">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white" alt="">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white" alt="">
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-pink-100 flex items-center justify-center text-xs font-bold text-pink-600">+2.7w</div>
+                        </div>
+                        <p class="text-sm text-gray-600">已服务 <span class="font-bold text-gray-900">100+</span> 知名品牌</p>
+                    </div>
+                </div>
+                
+                <div class="relative scroll-reveal delay-200">
+                    <div class="relative z-10 grid grid-cols-2 gap-4">
+                        <div class="space-y-4 mt-8">
+                            <div class="bg-white p-6 rounded-2xl shadow-xl card-hover">
+                                <div class="text-4xl font-black gradient-text stats-counter" data-target="15">0</div>
+                                <div class="text-gray-600 font-medium mt-1">年品牌服务经验</div>
+                            </div>
+                            <div class="bg-gradient-to-br from-pink-500 to-rose-500 p-6 rounded-2xl shadow-xl text-white card-hover">
+                                <i data-lucide="trending-up" class="w-8 h-8 mb-2"></i>
+                                <div class="text-2xl font-bold">KOC</div>
+                                <div class="text-pink-100 text-sm">精准种草营销</div>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-gradient-to-br from-purple-500 to-pink-500 p-6 rounded-2xl shadow-xl text-white card-hover">
+                                <i data-lucide="users" class="w-8 h-8 mb-2"></i>
+                                <div class="text-3xl font-bold">2.7万+</div>
+                                <div class="text-purple-100 text-sm">达人资源池</div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-xl card-hover">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="text-2xl font-bold">抖音</span>
+                                    <span class="text-gray-400">+</span>
+                                    <span class="text-2xl font-bold">TikTok</span>
+                                </div>
+                                <div class="text-gray-600 text-sm">双生态深度运营</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -top-6 -right-6 bg-white p-4 rounded-xl shadow-lg float-animation hidden lg:block">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-sm font-bold">实时数据监控中</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Logos Marquee -->
+    <section class="py-12 bg-gray-50 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 mb-8">
+            <p class="text-center text-gray-500 font-medium tracking-wider uppercase text-sm">深受行业领先品牌信赖</p>
+        </div>
+        <div class="marquee-container">
+            <div class="marquee-content flex items-center space-x-16 px-8">
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">小仙炖</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">合生元</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">芭妮兰</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">汤臣倍健</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">官栈</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">爱他美</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">瑷尔博士</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">小皮</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">认养一头牛</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">赫力昂</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">小仙炖</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">合生元</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">芭妮兰</span>
+                <span class="text-2xl font-bold text-gray-400 hover:text-pink-600 transition-colors cursor-pointer">汤臣倍健</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-4xl font-bold mb-6">
+                        专注于<span class="gradient-text">品效内容营销</span><br>
+                        创造可量化的增长价值
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        一行天下成立于2023年，核心团队拥有15年品牌服务积淀。我们聚焦滋补保健、美妆个护、母婴亲子等核心品类，已成功服务小仙炖、合生元、芭妮兰、爱他美等众多知名品牌。
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        以KOC精准合作与数据驱动的内容运营为核心竞争力，我们不仅是抖音生态下新品爆发与品牌增长的核心合作伙伴，更在2024年进军TikTok美区，2026年布局AI工具出海赛道。
+                    </p>
+                    
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="text-center p-4 bg-pink-50 rounded-xl">
+                            <div class="text-3xl font-bold text-pink-600 mb-1">2023</div>
+                            <div class="text-sm text-gray-600">公司成立</div>
+                        </div>
+                        <div class="text-center p-4 bg-pink-50 rounded-xl">
+                            <div class="text-3xl font-bold text-pink-600 mb-1">上海</div>
+                            <div class="text-sm text-gray-600">总部基地</div>
+                        </div>
+                        <div class="text-center p-4 bg-pink-50 rounded-xl">
+                            <div class="text-3xl font-bold text-pink-600 mb-1">100+</div>
+                            <div class="text-sm text-gray-600">服务品牌</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative scroll-reveal delay-200">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=500&fit=crop" class="rounded-2xl shadow-lg w-full h-64 object-cover" alt="Team">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=500&fit=crop" class="rounded-2xl shadow-lg w-full h-64 object-cover mt-8" alt="Meeting">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl max-w-xs">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="award" class="w-6 h-6 text-pink-600"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900">行业认证</div>
+                                <div class="text-sm text-gray-500">TikTok美区首批服务商</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600">大江会认证讲师机构，"KOC打爆品"课程主讲方</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold mb-4">迭代进化的<span class="gradient-text">进击之路</span></h2>
+                <p class="text-gray-600 text-lg">从初创奠基到战略升级，持续为品牌创造价值</p>
+            </div>
+            
+            <div class="relative">
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 timeline-line rounded-full hidden md:block"></div>
+                
+                <div class="space-y-12">
+                    <div class="relative scroll-reveal">
+                        <div class="md:flex items-center justify-between">
+                            <div class="md:w-5/12 md:text-right mb-4 md:mb-0">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover inline-block text-left md:text-right">
+                                    <span class="text-pink-600 font-bold text-lg">2023</span>
+                                    <h3 class="text-xl font-bold mt-2 mb-2">初创奠基</h3>
+                                    <p class="text-gray-600 text-sm">聚焦内容营销核心业务，服务健合集团、汤臣倍健、福瑞达等知名品牌，搭建优质博主资源库，筑牢业务根基。</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-pink-500 rounded-full border-4 border-white shadow-lg hidden md:block"></div>
+                            <div class="md:w-5/12"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative scroll-reveal">
+                        <div class="md:flex items-center justify-between">
+                            <div class="md:w-5/12"></div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-pink-500 rounded-full border-4 border-white shadow-lg hidden md:block"></div>
+                            <div class="md:w-5/12 mb-4 md:mb-0">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover inline-block">
+                                    <span class="text-pink-600 font-bold text-lg">2024</span>
+                                    <h3 class="text-xl font-bold mt-2 mb-2">双线爆发</h3>
+                                    <p class="text-gray-600 text-sm mb-3">国内深化核心品类服务能力，海外成立海外事业部，深耕TikTok美区运营。</p>
+                                    <div class="flex items-center space-x-2 text-pink-600 text-sm font-medium">
+                                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                        <span>黑五单季GMV突破美元，助力登顶亚马逊类目</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative scroll-reveal">
+                        <div class="md:flex items-center justify-between">
+                            <div class="md:w-5/12 md:text-right mb-4 md:mb-0">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover inline-block text-left md:text-right">
+                                    <span class="text-pink-600 font-bold text-lg">2025</span>
+                                    <h3 class="text-xl font-bold mt-2 mb-2">生态拓展</h3>
+                                    <p class="text-gray-600 text-sm">国内业务持续高增，新增MCN孵化业务，构建新品快速响应体系，实现视频发布、投放一体化。</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-pink-500 rounded-full border-4 border-white shadow-lg hidden md:block"></div>
+                            <div class="md:w-5/12"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative scroll-reveal">
+                        <div class="md:flex items-center justify-between">
+                            <div class="md:w-5/12"></div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-pink-500 rounded-full border-4 border-white shadow-lg hidden md:block"></div>
+                            <div class="md:w-5/12 mb-4 md:mb-0">
+                                <div class="bg-gradient-to-br from-pink-500 to-rose-500 p-6 rounded-2xl shadow-lg card-hover inline-block text-white">
+                                    <span class="text-pink-100 font-bold text-lg">2026</span>
+                                    <h3 class="text-xl font-bold mt-2 mb-2">战略升级</h3>
+                                    <p class="text-pink-100 text-sm mb-3">拓展北美区AI工具出海赛道，布局Openart等相关业务，开启跨领域增长新征程。</p>
+                                    <div class="flex items-center space-x-2 text-white text-sm font-medium">
+                                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                        <span>AI Image & Video Creation Platform</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Categories -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold mb-4">三大核心<span class="gradient-text">服务赛道</span></h2>
+                <p class="text-gray-600 text-lg">5年深耕类目沉淀，从策略到执行、从创意到达人，全链路闭环能力</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="category-card p-8 rounded-3xl card-hover scroll-reveal group cursor-pointer">
+                    <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-rose-500 rounded-2xl flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="heart-pulse" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">大健康类目</h3>
+                    <p class="text-gray-600 mb-6">服务赫力昂、小仙炖、官栈、汤臣倍健等品牌，深耕滋补保健领域，构建专业内容信任体系。</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-sm">滋补保健</span>
+                        <span class="px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-sm">营养健康</span>
+                    </div>
+                </div>
+                
+                <div class="category-card p-8 rounded-3xl card-hover scroll-reveal delay-100 group cursor-pointer">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="baby" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">母婴亲子赛道</h3>
+                    <p class="text-gray-600 mb-6">服务合生元、小皮、认养一头牛、天然博士、一页等项目，精准触达宝妈人群，建立品牌信任。</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">母婴用品</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">儿童营养</span>
+                    </div>
+                </div>
+                
+                <div class="category-card p-8 rounded-3xl card-hover scroll-reveal delay-200 group cursor-pointer">
+                    <div class="w-16 h-16 bg-gradient-to-br from-rose-400 to-orange-500 rounded-2xl flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sparkles" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">美妆个护赛道</h3>
+                    <p class="text-gray-600 mb-6">服务珂谧、瑷尔博士、芭妮兰等项目，以成分党内容和真实测评驱动转化，打造爆款单品。</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-sm">护肤美妆</span>
+                        <span class="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-sm">个人护理</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section id="methodology" class="py-24 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold mb-4">独家<span class="gradient-text">方法论</span></h2>
+                <p class="text-gray-600 text-lg">KOC营销四步走，构建"测试-深化-拓展"的闭环增长飞轮</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto mb-16">
+                <div class="space-y-4">
+                    <div class="methodology-card p-6 rounded-2xl shadow-lg scroll-reveal transform hover:scale-105 transition-transform cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-xl">1</div>
+                                <div>
+                                    <h3 class="text-xl font-bold">达人BD</h3>
+                                    <p class="text-gray-600 text-sm">达人库精准筛选 · 持续达人BD建联 · 短视频+小专场 · 合作复盘</p>
+                                </div>
+                            </div>
+                            <i data-lucide="users" class="w-8 h-8 text-pink-300"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="methodology-card p-6 rounded-2xl shadow-lg scroll-reveal delay-100 transform hover:scale-105 transition-transform cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center text-white font-bold text-xl">2</div>
+                                <div>
+                                    <h3 class="text-xl font-bold">内容共创</h3>
+                                    <p class="text-gray-600 text-sm">对标内容洞察 · 达人内容辅导 · 重点达人内容 · 内容迭代运营</p>
+                                </div>
+                            </div>
+                            <i data-lucide="pen-tool" class="w-8 h-8 text-pink-300"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="methodology-card p-6 rounded-2xl shadow-lg scroll-reveal delay-200 transform hover:scale-105 transition-transform cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-rose-400 to-orange-400 rounded-full flex items-center justify-center text-white font-bold text-xl">3</div>
+                                <div>
+                                    <h3 class="text-xl font-bold">内容验证</h3>
+                                    <p class="text-gray-600 text-sm">内容模板1.0-3.0迭代 · 内容预设与验证 · 内容发散与分析 · 内容聚焦与提效</p>
+                                </div>
+                            </div>
+                            <i data-lucide="check-circle" class="w-8 h-8 text-pink-300"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-pink-500 to-rose-500 p-6 rounded-2xl shadow-lg scroll-reveal delay-300 transform hover:scale-105 transition-transform cursor-pointer text-white">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center font-bold text-xl">4</div>
+                                <div>
+                                    <h3 class="text-xl font-bold">投流放量</h3>
+                                    <p class="text-pink-100 text-sm">随心推测试 · 千川放量 · 优化产出爆款模板 · 直播间素材供给</p>
+                                </div>
+                            </div>
+                            <i data-lucide="rocket" class="w-8 h-8 text-pink-200"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                <div class="bg-white p-6 rounded-xl shadow-md text-center scroll-reveal">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="target" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <h4 class="font-bold mb-1">O人群</h4>
+                    <p class="text-sm text-gray-600">内容人群破圈</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center scroll-reveal delay-100">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="filter" class="w-6 h-6 text-purple-600"></i>
+                    </div>
+                    <h4 class="font-bold mb-1">A4人群</h4>
+                    <p class="text-sm text-gray-600">成交筛选用户</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center scroll-reveal delay-200">
+                    <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="database" class="w-6 h-6 text-pink-600"></i>
+                    </div>
+                    <h4 class="font-bold mb-1">A3人群</h4>
+                    <p class="text-sm text-gray-600">店播人群蓄水池</p>
+                </div>
+                <div class="bg-gradient-to-br from-pink-500 to-rose-500 p-6 rounded-xl shadow-md text-center text-white scroll-reveal delay-300">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="bar-chart-2" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold mb-1">ROI</h4>
+                    <p class="text-sm text-pink-100">直接ROI + 7日全域ROI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases Section -->
+    <section id="cases" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold mb-4">标杆<span class="gradient-text">案例</span></h2>
+                <p class="text-gray-600 text-lg">数据驱动的内容迭代，实现从精准破冰到规模渗透</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="group relative overflow-hidden rounded-3xl shadow-2xl scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&h=600&fit=crop" class="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700" alt="小仙炖">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="px-3 py-1 bg-pink-500 rounded-full text-xs font-bold">大健康</span>
+                            <span class="text-sm text-gray-300">2024.08-2025.09</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-3">小仙炖</h3>
+                        <p class="text-gray-200 mb-4">窄人群、高客单价、强功效的鲜炖燕窝，依托内容种草实现生意飞跃。构建"测试-深化-拓展"三阶段闭环。</p>
+                        <div class="flex items-center space-x-6 text-sm">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-pink-400"></i>
+                                <span>GMV持续增长</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="video" class="w-5 h-5 text-pink-400"></i>
+                                <span>月均50+内容方向测试</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-3xl shadow-2xl scroll-reveal delay-100">
+                    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&h=600&fit=crop" class="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700" alt="益周适">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="px-3 py-1 bg-purple-500 rounded-full text-xs font-bold">美妆个护</span>
+                            <span class="text-sm text-gray-300">2024.04-2025.08</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-3">益周适</h3>
+                        <p class="text-gray-200 mb-4">同账号边种边割，全面拉升费效比。打造"小怡模式"短直联动标杆，单账号日耗破纪录，总GMV从25万增长至百万级。</p>
+                        <div class="flex items-center space-x-6 text-sm">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="zap" class="w-5 h-5 text-purple-400"></i>
+                                <span>短视频+直播联动</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="repeat" class="w-5 h-5 text-purple-400"></i>
+                                <span>账号矩阵复制</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-3xl shadow-2xl scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800&h=600&fit=crop" class="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700" alt="珂谧">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="px-3 py-1 bg-rose-500 rounded-full text-xs font-bold">美妆护肤</span>
+                            <span class="text-sm text-gray-300">2025.01-2025.12</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-3">珂谧</h3>
+                        <p class="text-gray-200 mb-4">重组胶原蛋白精华液红海突围，精准靶向30-40岁抗老人群，"正向反馈"内容模式验证，双十一大促机制向内容爆发。</p>
+                        <div class="flex items-center space-x-6 text-sm">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="award" class="w-5 h-5 text-rose-400"></i>
+                                <span>新华网直播售罄背书</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="users" class="w-5 h-5 text-rose-400"></i>
+                                <span>全KOC矩阵驱动</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-3xl shadow-2xl scroll-reveal delay-100">
+                    <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&h=600&fit=crop" class="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700" alt="Bedsure">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="px-3 py-1 bg-blue-500 rounded-full text-xs font-bold">出海案例</span>
+                            <span class="text-sm text-gray-300">TikTok美区</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-3">Bedsure</h3>
+                        <p class="text-gray-200 mb-4">国产品牌进军海外，冷启动2个月内登顶品类第一。月均营收$100w+，ROAS达2倍，爆款内容峰值3倍，合作10000+创作者。</p>
+                        <div class="flex items-center space-x-6 text-sm">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="globe" class="w-5 h-5 text-blue-400"></i>
+                                <span>TikTok美区头部</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="dollar-sign" class="w-5 h-5 text-blue-400"></i>
+                                <span>月均营收$100w+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold mb-4">创始<span class="gradient-text">团队</span></h2>
+                <p class="text-gray-600 text-lg">15年行业积淀，专业背景赋能品牌增长</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <div class="bg-white p-8 rounded-3xl shadow-lg scroll-reveal text-center">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-pink-100">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop" class="w-full h-full object-cover" alt="韩怡">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">韩怡</h3>
+                    <p class="text-pink-600 font-medium mb-4">创始人</p>
+                    <ul class="text-gray-600 text-sm space-y-2 text-left max-w-xs mx-auto">
+                        <li class="flex items-start space-x-2">
+                            <i data-lucide="check" class="w-4 h-4 text-pink-500 mt-0.5 flex-shrink-0"></i>
+                            <span>Ynot Global创始人，TikTok美区首批服务商</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i data-lucide="check" class="w-4 h-4 text-pink-500 mt-0.5 flex-shrink-0"></i>
+                            <span>抖音&TikTok内容营销资深从业者</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i data-lucide="check" class="w-4 h-4 text-pink-500 mt-0.5 flex-shrink-0"></i>
+                            <span>大江会认证讲师，"KOC打爆品"课程主讲</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i data-lucide="check" class="w-4 h-4 text-pink-500 mt-0.5 flex-shrink-0"></i>
+                            <span>扎实的内容分析背景，对内容和数据敏感</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-lg scroll-reveal delay-100 text-center">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-blue-100">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop" class="w-full h-full object-cover" alt="Jack">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Jack</h3>
+                    <p class="text-blue-600 font-medium mb-4">合伙人</p>
+                    <ul class="text-gray-600 text-sm space-y-2 text-left max-w-xs mx-auto">
+                        <li class="flex items-start space-x-2">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                            <span>跨国公司财务管理背景</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                            <span>电商数据分析专家</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                            <span>持有CMA资质（管理会计师）</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                            <span>财务严谨思维赋能项目运营与投放，杜绝预算浪费</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-24 bg-gradient-to-br from-pink-500 to-rose-600 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full mix-blend-overlay filter blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-300 rounded-full mix-blend-overlay filter blur-3xl"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 scroll-reveal">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                准备好开启您的<br>品牌增长之旅了吗？
+            </h2>
+            <p class="text-pink-100 text-xl mb-10 max-w-2xl mx-auto">
+                无论您是寻求抖音生态突破，还是布局TikTok出海，或是探索AI营销新可能，我们都将为您提供专业的品效合一解决方案。
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                <a href="tel:+8618501077552" class="bg-white text-pink-600 px-10 py-4 rounded-full font-bold text-lg hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center space-x-2">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    <span>立即咨询：185-0107-7552</span>
+                </a>
+                <button class="bg-transparent border-2 border-white text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-all flex items-center justify-center space-x-2">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                    <span>下载公司介绍</span>
+                </button>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 text-white/90 text-sm">
+                <div class="flex flex-col items-center space-y-2">
+                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    <span>上海市康桥路1789号Fspace</span>
+                </div>
+                <div class="flex flex-col items-center space-y-2">
+                    <i data-lucide="phone" class="w-6 h-6"></i>
+                    <span>+86 185-0107-7552</span>
+                </div>
+                <div class="flex flex-col items-center space-y-2">
+                    <i data-lucide="clock" class="w-6 h-6"></i>
+                    <span>周一至周五 9:00-18:00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-pink-500 to-rose-500 rounded-lg flex items-center justify-center text-white font-bold">
+                            一
+                        </div>
+                        <span class="text-xl font-bold">一行天下</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+                        专注于品效合一的内容营销，以KOC精准种草与数据驱动运营为核心，助力品牌在抖音与TikTok双生态实现可量化的生意增长。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-200">服务体系</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-pink-400 transition-colors">KOC内容营销</a></li>
+                        <li><a href="#" class="hover:text-pink-400 transition-colors">达人种草投放</a></li>
+                        <li><a href="#" class="hover:text-pink-400 transition-colors">直播运营</a></li>
+                        <li><a href="#" class="hover:text-pink-400 transition-colors">TikTok出海</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-200">联系我们</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>上海市康桥路1789号Fspace</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>+86 185-0107-7552</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <p class="text-gray-500 text-sm">© 2025 一行天下. All rights reserved. | 上海一行广告有限公司</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.querySelector('.stats-counter')) {
+                        animateCounter(entry.target.querySelector('.stats-counter'));
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el));
+        
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+        
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
